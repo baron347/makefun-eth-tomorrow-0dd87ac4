@@ -15,10 +15,17 @@ produce byte-identical output.
 
 import os
 
+# Levels behind the call (USD). The call text below is built from them so
+# the numbers in the entry and the numbers the entry reasons about cannot
+# drift apart; the written text is unchanged by this refactor.
+TARGET_USD = 1500
+FLUSH_LOW_USD = 1243
+INVALIDATION_USD = 1400
+
 ENTRY = (
-    "ETH grinds up to $1,500 tomorrow as today's Fed rate decision lifts "
-    "risk appetite after the quantum-scare flush to $1,243. Wrong if ETH "
-    "prints an hourly close below $1,400: the relief bounce fails and the "
+    f"ETH grinds up to ${TARGET_USD:,} tomorrow as today's Fed rate decision lifts "
+    f"risk appetite after the quantum-scare flush to ${FLUSH_LOW_USD:,}. Wrong if ETH "
+    f"prints an hourly close below ${INVALIDATION_USD:,}: the relief bounce fails and the "
     "downtrend resumes."
 )
 
